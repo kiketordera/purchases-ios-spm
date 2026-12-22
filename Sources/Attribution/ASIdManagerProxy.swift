@@ -12,6 +12,7 @@
 //  Created by Juanpe Catalán on 14/7/21.
 //
 
+#if !MATECLUB_DISABLE_AD_ATTRIBUTION
 import Foundation
 
 // We need this class to avoid Kid apps being rejected for getting idfa. It seems like App
@@ -48,3 +49,4 @@ class ASIdManagerProxy {
     }
 
 }
+#endif

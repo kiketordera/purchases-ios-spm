@@ -16,6 +16,7 @@ import Foundation
 
 class AttributionTypeFactory {
 
+    #if !MATECLUB_DISABLE_AD_ATTRIBUTION
     func atFollowingProxy() -> TrackingManagerProxy? {
         return TrackingManagerProxy.trackingClass == nil ? nil : TrackingManagerProxy()
     }
@@ -23,6 +24,7 @@ class AttributionTypeFactory {
     func asIdProxy() -> ASIdManagerProxy? {
         return ASIdManagerProxy.identifierClass == nil ? nil : ASIdManagerProxy()
     }
+    #endif
 
 }
 

@@ -36,6 +36,7 @@ extension FakeTrackingManagerAuthorizationStatus: CustomStringConvertible {
 
 }
 
+#if !MATECLUB_DISABLE_AD_ATTRIBUTION
 // We need this class to avoid Kid apps being rejected for getting idfa. It seems like App
 // Review uses some grep to find the class names, so we ended up creating a fake class that
 // exposes the same methods we're looking for in ATTrackingManager to call the same methods and mangling
@@ -74,3 +75,4 @@ class TrackingManagerProxy: NSObject {
     }
 
 }
+#endif

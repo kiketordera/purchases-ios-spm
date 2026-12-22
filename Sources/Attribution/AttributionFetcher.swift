@@ -19,23 +19,28 @@ import UIKit
 import WatchKit
 #endif
 
-#if canImport(AdServices)
+#if !MATECLUB_DISABLE_AD_ATTRIBUTION && canImport(AdServices)
 import AdServices
 #endif
 
 class AttributionFetcher {
 
-    private let attributionFactory: AttributionTypeFactory
     private let systemInfo: SystemInfo
+
+#if !MATECLUB_DISABLE_AD_ATTRIBUTION
+    private let attributionFactory: AttributionTypeFactory
 
 #if os(watchOS) || os(macOS) || targetEnvironment(macCatalyst)
     private let appTrackingTransparencyRequired = false
 #else
     private let appTrackingTransparencyRequired = true
 #endif
+#endif
 
     init(attributionFactory: AttributionTypeFactory, systemInfo: SystemInfo) {
+        #if !MATECLUB_DISABLE_AD_ATTRIBUTION
         self.attributionFactory = attributionFactory
+        #endif
         self.systemInfo = systemInfo
     }
 
@@ -43,6 +48,17 @@ class AttributionFetcher {
         return self.systemInfo.identifierForVendor
     }
 
+#if MATECLUB_DISABLE_AD_ATTRIBUTION
+    var identifierForAdvertisers: String? { nil }
+
+    @available(iOS 14.3, tvOS 14.3, macOS 11.1, watchOS 6.2, macCatalyst 14.3, *)
+    var adServicesToken: String? { get async { nil } }
+
+    var isAuthorizedToPostSearchAds: Bool { false }
+
+    // Receipt posts continue to report denied consent without querying the device.
+    var authorizationStatus: FakeTrackingManagerAuthorizationStatus { .denied }
+#else
     var identifierForAdvertisers: String? {
         // should match available platforms here:
         // https://developer.apple.com/documentation/adsupport/asidentifiermanager/1614151-advertisingidentifier
@@ -136,6 +152,7 @@ class AttributionFetcher {
         }
         return self.fetchAuthorizationStatus
     }
+#endif
 
 }
 
@@ -143,6 +160,7 @@ class AttributionFetcher {
 // - Class is not `final` (it's mocked). This implicitly makes subclasses `Sendable` even if they're not thread-safe.
 extension AttributionFetcher: @unchecked Sendable {}
 
+#if !MATECLUB_DISABLE_AD_ATTRIBUTION
 // MARK: - Private
 
 private extension AttributionFetcher {
@@ -235,3 +253,4 @@ private extension AttributionFetcher {
     }
 
 }
+#endif
