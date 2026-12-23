@@ -653,12 +653,14 @@ extension Attribution {
                                                                           completion: completion)
     }
 
+    #if !MATECLUB_DISABLE_AD_ATTRIBUTION
     /// Caches the current ATT consent status as a subscriber attribute.
-    /// Called from `PurchasesOrchestrator.refreshATTStatusAndGetUnsyncedAttributes` (receipt posts)
+    /// Called from `PurchasesOrchestrator.attributesForReceipt` (receipt posts)
     /// and from `SubscriberAttributesManager.syncAttributesForAllUsers` (foreground/background/login/logout).
     func setATTConsentStatus(forAppUserID appUserID: String) {
         self.subscriberAttributesManager.setATTConsentStatus(forAppUserID: appUserID)
     }
+    #endif
 
     func unsyncedAttributesByKey(appUserID: String) -> SubscriberAttribute.Dictionary {
         self.subscriberAttributesManager.unsyncedAttributesByKey(appUserID: appUserID)

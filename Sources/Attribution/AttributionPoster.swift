@@ -41,6 +41,7 @@ final class AttributionPoster {
     func post(attributionData data: [String: Any],
               fromNetwork network: AttributionNetwork,
               networkUserId: String?) {
+        #if !MATECLUB_DISABLE_AD_ATTRIBUTION
         guard !self.systemInfo.dangerousSettings.uiPreviewMode else {
             return
         }
@@ -100,6 +101,7 @@ final class AttributionPoster {
                                          newDictToCache: newDictToCache)
             }
         }
+        #endif
     }
 
     // should match OS availability in https://developer.apple.com/documentation/ad_services
@@ -200,6 +202,7 @@ final class AttributionPoster {
         return cachedDict[network]
     }
 
+    #if !MATECLUB_DISABLE_AD_ATTRIBUTION
     private func postSearchAds(newData: [String: Any],
                                network: AttributionNetwork,
                                appUserID: String,
@@ -241,6 +244,7 @@ final class AttributionPoster {
         newDictToCache[network] = newValueForNetwork
         return newDictToCache
     }
+    #endif
 
 }
 

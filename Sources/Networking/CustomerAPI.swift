@@ -145,12 +145,14 @@ final class CustomerAPI {
 
         if !self.backendConfig.systemInfo.dangerousSettings.customEntitlementComputation {
             subscriberAttributesToPost = transactionData.unsyncedAttributes ?? [:]
+            #if !MATECLUB_DISABLE_AD_ATTRIBUTION
             let attributionStatus = self.attributionFetcher.authorizationStatus
             let consentStatus = SubscriberAttribute(attribute: ReservedSubscriberAttribute.consentStatus,
                                                     value: attributionStatus.description,
                                                     dateProvider: self.backendConfig.dateProvider,
                                                     ignoreTimeInCacheIdentity: true)
             subscriberAttributesToPost?[consentStatus.key] = consentStatus
+            #endif
         }
 
         let config = NetworkOperation.UserSpecificConfiguration(httpClient: self.backendConfig.httpClient,

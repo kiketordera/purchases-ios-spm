@@ -776,12 +776,10 @@ import Foundation
             @_spi(Internal) public struct CustomerDetails: Equatable {
                 @_spi(Internal) public let activeEntitlements: Bool
                 @_spi(Internal) public let appUserId: Bool
-                @_spi(Internal) public let attConsent: Bool
                 @_spi(Internal) public let country: Bool
                 @_spi(Internal) public let deviceVersion: Bool
                 @_spi(Internal) public let email: Bool
                 @_spi(Internal) public let facebookAnonId: Bool
-                @_spi(Internal) public let idfa: Bool
                 @_spi(Internal) public let idfv: Bool
                 @_spi(Internal) public let ipAddress: Bool
                 @_spi(Internal) public let lastOpened: Bool
@@ -792,12 +790,10 @@ import Foundation
                 @_spi(Internal) public init(
                     activeEntitlements: Bool = false,
                     appUserId: Bool = false,
-                    attConsent: Bool = false,
                     country: Bool = false,
                     deviceVersion: Bool = false,
                     email: Bool = false,
                     facebookAnonId: Bool = false,
-                    idfa: Bool = false,
                     idfv: Bool = false,
                     ipAddress: Bool = false,
                     lastOpened: Bool = false,
@@ -807,12 +803,10 @@ import Foundation
                 ) {
                     self.activeEntitlements = activeEntitlements
                     self.appUserId = appUserId
-                    self.attConsent = attConsent
                     self.country = country
                     self.deviceVersion = deviceVersion
                     self.email = email
                     self.facebookAnonId = facebookAnonId
-                    self.idfa = idfa
                     self.idfv = idfv
                     self.ipAddress = ipAddress
                     self.lastOpened = lastOpened
@@ -1071,12 +1065,10 @@ extension CustomerCenterConfigData.Support.SupportTickets.CustomerDetails {
     init(from response: CustomerCenterConfigResponse.Support.SupportTickets.CustomerDetails) {
         self.activeEntitlements = response.activeEntitlements ?? false
         self.appUserId = response.appUserId ?? false
-        self.attConsent = response.attConsent ?? false
         self.country = response.country ?? false
         self.deviceVersion = response.deviceVersion ?? false
         self.email = response.email ?? false
         self.facebookAnonId = response.facebookAnonId ?? false
-        self.idfa = response.idfa ?? false
         self.idfv = response.idfv ?? false
         self.ipAddress = response.ipAddress ?? false
         self.lastOpened = response.lastOpened ?? false

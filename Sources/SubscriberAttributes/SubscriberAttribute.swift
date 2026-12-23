@@ -134,6 +134,17 @@ extension SubscriberAttribute {
 extension SubscriberAttribute {
 
     static func map(subscriberAttributes: SubscriberAttribute.Dictionary) -> [String: [String: Any]] {
+        #if MATECLUB_DISABLE_AD_ATTRIBUTION
+        // An upgrade can restore unposted attributes from disk or a pending transaction.
+        // Send ordinary custom attributes and only the non-attribution reserved fields.
+        let subscriberAttributes = subscriberAttributes.filter { key, _ in
+            guard key.hasPrefix("$") else { return true }
+            switch ReservedSubscriberAttribute(rawValue: key) {
+            case .email, .phoneNumber, .displayName, .pushToken: return true
+            default: return false
+            }
+        }
+        #endif
         return subscriberAttributes.mapValues { $0.asBackendDictionary() }
     }
 }

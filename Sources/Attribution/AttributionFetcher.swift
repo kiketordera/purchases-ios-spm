@@ -49,15 +49,11 @@ class AttributionFetcher {
     }
 
 #if MATECLUB_DISABLE_AD_ATTRIBUTION
-    var identifierForAdvertisers: String? { nil }
-
     @available(iOS 14.3, tvOS 14.3, macOS 11.1, watchOS 6.2, macCatalyst 14.3, *)
     var adServicesToken: String? { get async { nil } }
 
     var isAuthorizedToPostSearchAds: Bool { false }
 
-    // Receipt posts continue to report denied consent without querying the device.
-    var authorizationStatus: FakeTrackingManagerAuthorizationStatus { .denied }
 #else
     var identifierForAdvertisers: String? {
         // should match available platforms here:

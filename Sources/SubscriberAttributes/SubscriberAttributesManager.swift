@@ -218,6 +218,7 @@ class SubscriberAttributesManager {
     }
 
     func collectDeviceIdentifiers(forAppUserID appUserID: String) {
+        #if !MATECLUB_DISABLE_AD_ATTRIBUTION
         let identifierForAdvertisers = attributionFetcher.identifierForAdvertisers
         let identifierForVendor = attributionFetcher.identifierForVendor
 
@@ -225,16 +226,19 @@ class SubscriberAttributesManager {
         setReservedAttribute(.idfv, value: identifierForVendor, appUserID: appUserID)
         setReservedAttribute(.ip, value: "true", appUserID: appUserID)
         setReservedAttribute(.deviceVersion, value: "true", appUserID: appUserID)
+        #endif
     }
 
+    #if !MATECLUB_DISABLE_AD_ATTRIBUTION
     /// Caches the current ATT consent status as a subscriber attribute.
     /// Called from `Attribution.setATTConsentStatus` which is invoked by
-    /// `PurchasesOrchestrator.refreshATTStatusAndGetUnsyncedAttributes` (receipt posts)
+    /// `PurchasesOrchestrator.attributesForReceipt` (receipt posts)
     /// and by `syncAttributesForAllUsers` (foreground/background/login/logout).
     func setATTConsentStatus(forAppUserID appUserID: String) {
         let status = attributionFetcher.authorizationStatus
         setReservedAttribute(.consentStatus, value: status.description, appUserID: appUserID)
     }
+    #endif
 
     /// - Parameter syncedAttribute: will be called for every attribute that is updated
     /// - Parameter completion: will be called once all attributes have completed syncing
@@ -243,7 +247,9 @@ class SubscriberAttributesManager {
     func syncAttributesForAllUsers(currentAppUserID: String,
                                    syncedAttribute: (@Sendable (PurchasesError?) -> Void)? = nil,
                                    completion: (@Sendable () -> Void)? = nil) -> Int {
+        #if !MATECLUB_DISABLE_AD_ATTRIBUTION
         setATTConsentStatus(forAppUserID: currentAppUserID)
+        #endif
         let unsyncedAttributesForAllUsers = unsyncedAttributesByKeyForAllUsers()
         let total = unsyncedAttributesForAllUsers.count
 

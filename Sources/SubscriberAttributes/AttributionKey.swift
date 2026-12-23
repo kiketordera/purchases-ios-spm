@@ -15,8 +15,10 @@ import Foundation
 // swiftlint:disable identifier_name
 enum AttributionKey: String {
 
-    case idfa = "rc_idfa",
-         idfv = "rc_idfv",
+    #if !MATECLUB_DISABLE_AD_ATTRIBUTION
+    case idfa = "rc_idfa"
+    #endif
+    case idfv = "rc_idfv",
          ip = "rc_ip_address",
          gpsAdId = "rc_gps_adid",
          networkID = "rc_attribution_network_id"

@@ -27,23 +27,29 @@ enum AttributionStrings {
     case networkuserid_required_for_appsflyer
     case no_instance_configured_caching_attribution
     case instance_configured_posting_attribution
+    #if !MATECLUB_DISABLE_AD_ATTRIBUTION
     case search_ads_attribution_cancelled_missing_att_framework
     case att_framework_present_but_couldnt_call_tracking_authorization_status
     case search_ads_attribution_cancelled_missing_ad_framework
     case search_ads_attribution_cancelled_not_authorized
+    #endif
     case skip_same_attributes
     case subscriber_attributes_error(errors: [String: String])
     case unsynced_attributes_count(unsyncedAttributesCount: Int, appUserID: String)
     case unsynced_attributes(unsyncedAttributes: SubscriberAttribute.Dictionary)
     case attribute_set_locally(attribute: String)
+    #if !MATECLUB_DISABLE_AD_ATTRIBUTION
     case missing_advertiser_identifiers
     case adservices_not_supported
     case adservices_mocking_token(String)
     case adservices_token_fetch_failed(error: Error)
+    #endif
     case adservices_token_post_failed(error: BackendError)
     case adservices_token_post_succeeded
     case adservices_marking_as_synced(appUserID: String)
+    #if !MATECLUB_DISABLE_AD_ATTRIBUTION
     case adservices_token_unavailable_in_simulator
+    #endif
     case latest_attribution_sent_user_defaults_invalid(networkKey: String)
     case copying_attributes(oldAppUserID: String, newAppUserID: String)
 
@@ -85,6 +91,7 @@ extension AttributionStrings: LogMessage {
         case .instance_configured_posting_attribution:
             return "There is a purchase instance configured, posting attribution"
 
+        #if !MATECLUB_DISABLE_AD_ATTRIBUTION
         case .search_ads_attribution_cancelled_missing_att_framework:
             return "Tried to post Apple Search Ads Attribution, " +
             "but ATT Framework is required on this OS and it isn't included"
@@ -99,6 +106,7 @@ extension AttributionStrings: LogMessage {
         case .search_ads_attribution_cancelled_not_authorized:
             return "Tried to post Apple Search Ads Attribution, but " +
             "authorization hasn't been granted. Will automatically retry if authorization gets granted."
+        #endif
 
         case .skip_same_attributes:
             return "Attribution data is the same as latest. Skipping."
@@ -116,6 +124,7 @@ extension AttributionStrings: LogMessage {
             return "Attribute set locally: \(attribute). It will be synced to the backend" +
             " when the app backgrounds/foregrounds or when a purchase is made."
 
+        #if !MATECLUB_DISABLE_AD_ATTRIBUTION
         case .missing_advertiser_identifiers:
             return "Attribution error: identifierForAdvertisers is missing"
 
@@ -128,6 +137,7 @@ extension AttributionStrings: LogMessage {
 
         case .adservices_token_fetch_failed(let error):
             return "Fetching AdServices attribution token failed with error: \(error.localizedDescription)"
+        #endif
 
         case .adservices_token_post_failed(let error):
             return "Posting AdServices attribution token failed with error: \(error.localizedDescription)"
@@ -138,8 +148,10 @@ extension AttributionStrings: LogMessage {
         case let .adservices_marking_as_synced(userID):
             return "Marking AdServices attribution token as synced for App User ID: \(userID)"
 
+        #if !MATECLUB_DISABLE_AD_ATTRIBUTION
         case .adservices_token_unavailable_in_simulator:
             return "AdServices attribution token is not available in the simulator"
+        #endif
 
         case .latest_attribution_sent_user_defaults_invalid(let networkKey):
             return "Attribution data stored in UserDefaults has invalid format for network key: \(networkKey)"

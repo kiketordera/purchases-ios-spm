@@ -163,12 +163,10 @@ struct CustomerCenterConfigResponse {
             struct CustomerDetails {
                 let activeEntitlements: Bool?
                 let appUserId: Bool?
-                let attConsent: Bool?
                 let country: Bool?
                 let deviceVersion: Bool?
                 let email: Bool?
                 let facebookAnonId: Bool?
-                let idfa: Bool?
                 let idfv: Bool?
                 let ipAddress: Bool?
                 let lastOpened: Bool?
@@ -179,12 +177,10 @@ struct CustomerCenterConfigResponse {
                 enum CodingKeys: String, CodingKey {
                     case activeEntitlements
                     case appUserId
-                    case attConsent
                     case country
                     case deviceVersion
                     case email
                     case facebookAnonId
-                    case idfa
                     case idfv
                     case ipAddress = "ip"
                     case lastOpened

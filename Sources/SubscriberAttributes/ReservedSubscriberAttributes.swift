@@ -24,10 +24,12 @@ enum ReservedSubscriberAttribute: String {
     case displayName = "$displayName"
     case pushToken = "$apnsTokens"
 
+    #if !MATECLUB_DISABLE_AD_ATTRIBUTION
     case idfa = "$idfa"
+    case consentStatus = "$attConsentStatus"
+    #endif
     case idfv = "$idfv"
     case gpsAdId = "$gpsAdId"
-    case consentStatus = "$attConsentStatus"
 
     case ip = "$ip"
     case deviceVersion = "$deviceVersion"

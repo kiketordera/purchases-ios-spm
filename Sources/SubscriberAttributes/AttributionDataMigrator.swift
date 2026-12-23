@@ -20,9 +20,11 @@ class AttributionDataMigrator {
         let network = AttributionNetwork(rawValue: network)
         let attributionData = attributionData.removingNSNullValues()
         var convertedAttribution: [String: String] = [:]
+        #if !MATECLUB_DISABLE_AD_ATTRIBUTION
         if let value = attributionData[AttributionKey.idfa.rawValue] as? String {
             convertedAttribution[ReservedSubscriberAttribute.idfa.key] = value
         }
+        #endif
         if let value = attributionData[AttributionKey.idfv.rawValue] as? String {
             convertedAttribution[ReservedSubscriberAttribute.idfv.key] = value
         }

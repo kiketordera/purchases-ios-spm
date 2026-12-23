@@ -21,7 +21,9 @@ enum ConfigureStrings {
 
     case purchases_deinit(Purchases)
 
+    #if !MATECLUB_DISABLE_AD_ATTRIBUTION
     case adsupport_not_imported
+    #endif
 
     case application_foregrounded
 
@@ -94,8 +96,10 @@ extension ConfigureStrings: LogMessage {
         case let .purchases_deinit(purchases):
             return "Purchases.deinit: " +
             "\(Strings.objectDescription(purchases))"
+        #if !MATECLUB_DISABLE_AD_ATTRIBUTION
         case .adsupport_not_imported:
             return "AdSupport framework not imported. Attribution data incomplete."
+        #endif
         case .application_foregrounded:
             return "applicationWillEnterForeground"
         case .configuring_purchases_proxy_url_set(let url):
